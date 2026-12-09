@@ -64,7 +64,7 @@ optional = true
 pytest = ">=9.2.0"
 boto3 = ">=1.43.89"
 tenacity = "^9.2.1"
-spark8t = "<1.6.1"
+spark8t = "^1.6.0"
 spark-k8s-test = "^0.0.4"
 jubilant = "^1.14.0"
 tomli = "^2.5.0"
