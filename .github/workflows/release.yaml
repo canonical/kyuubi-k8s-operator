@@ -8,12 +8,12 @@ on:
     branches:
       - 3.4/edge
       - 3.5/edge
+      - 4.0/edge
 
 permissions:
   contents: read
 
 jobs:
-
   release-checks:
     runs-on: ubuntu-22.04
     steps:
@@ -61,7 +61,6 @@ jobs:
       base: ${{ steps.charm_metadata.outputs.base }}
       version: ${{ steps.charm_metadata.outputs.version }}
 
-
   tag:
     needs:
       - release-checks
@@ -70,7 +69,7 @@ jobs:
     with:
       track: ${{ needs.release-checks.outputs.track }}
     permissions:
-      contents: write  # Needed to create git tags
+      contents: write # Needed to create git tags
 
   ci-tests:
     uses: ./.github/workflows/ci.yaml
@@ -90,4 +89,4 @@ jobs:
     secrets:
       charmhub-token: ${{ secrets.CHARMHUB_TOKEN_EDGE }}
     permissions:
-      contents: write  # Needed to create git tags
+      contents: write # Needed to create git tags
